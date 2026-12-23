@@ -1,0 +1,271 @@
+.form {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow: hidden;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 82% 18%, rgb(239 194 145 / 24%), transparent 29%),
+    linear-gradient(118deg, #351923 0%, #633248 58%, #80505d 100%);
+  color: #fffaf5;
+  box-shadow: 0 0.8rem 2rem rgb(52 25 35 / 14%);
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: #f0c99c;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.hero h2 {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+}
+
+.hero p {
+  max-width: 37rem;
+  margin: 0.75rem 0 0;
+  color: rgb(255 250 245 / 82%);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.heroIcon {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: clamp(3.75rem, 8vw, 4.75rem);
+  height: clamp(3.75rem, 8vw, 4.75rem);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 1.1rem;
+  box-shadow: 0 0.65rem 1.5rem rgb(25 12 18 / 25%);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.metricCard {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e8e1de;
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, #fff 0%, #fdfaf8 100%);
+  box-shadow: 0 0.25rem 0.8rem rgb(63 41 45 / 4%);
+}
+
+.metricCardAccent {
+  border-color: #e8d5d9;
+  background: linear-gradient(145deg, #fffaf8 0%, #f7eef0 100%);
+}
+
+.metricLabel {
+  color: #6f6263;
+  font-size: 0.8rem;
+  font-weight: 620;
+}
+
+.metricValue,
+.metricValueSmall {
+  color: #3d2029;
+  font-size: 1.7rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.metricValueSmall {
+  padding-block: 0.19rem;
+  font-size: 1.28rem;
+}
+
+.metricHint {
+  color: #837779;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.fieldLabel {
+  color: #343030;
+  font-size: 0.88rem;
+  font-weight: 610;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.6rem;
+  max-width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #c9c4c2;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #292525;
+  font: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.input:focus {
+  border-color: #754052;
+  box-shadow: 0 0 0 3px rgb(117 64 82 / 13%);
+  outline: 0;
+}
+
+.colorInput {
+  width: 4.5rem;
+  min-height: 3rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.productList {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.productRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid #e7e2df;
+  border-radius: 0.7rem;
+  background: #fff;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.productRow:hover {
+  border-color: #d3b9c0;
+  box-shadow: 0 0.25rem 0.8rem rgb(63 41 45 / 6%);
+}
+
+.productImage {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #eee8e5;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.productInfo {
+  display: grid;
+  flex: 1;
+  gap: 0.45rem;
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+
+.productTitle {
+  overflow: hidden;
+  font-weight: 580;
+  text-overflow: ellipsis;
+}
+
+.productHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.productOfferCount {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #f7eef0;
+  color: #693547;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.productPlanGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.55rem;
+}
+
+.productPlanCard {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid #e7e2df;
+  border-radius: 0.65rem;
+  background: linear-gradient(155deg, #fff 0%, #fcf9f7 100%);
+}
+
+.planToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+  color: #482d35;
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+
+.planToggle input {
+  accent-color: #754052;
+}
+
+@media (max-width: 46rem) {
+  .hero {
+    align-items: flex-start;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metricCard {
+    padding: 0.85rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .productRow {
+    transition: none;
+  }
+}

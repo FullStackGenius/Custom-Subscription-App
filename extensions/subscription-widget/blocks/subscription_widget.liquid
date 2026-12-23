@@ -1,0 +1,156 @@
+{% assign widget = product.metafields.app.subscription_widget.value %}
+{% assign widget_plans = widget.plans %}
+{% assign selling_plan_group = product.selling_plan_groups | first %}
+{% if widget.groupId != blank %}
+  {% assign widget_group_id = widget.groupId | append: '' | split: '/' | last %}
+  {% for product_plan_group in product.selling_plan_groups %}
+    {% assign product_group_id = product_plan_group.id | append: '' | split: '/' | last %}
+    {% if product_group_id == widget_group_id %}
+      {% assign selling_plan_group = product_plan_group %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% assign selected_variant = product.selected_or_first_available_variant %}
+{% if widget_plans == blank and widget.enabled != false and selling_plan_group %}
+  {% assign widget_plans = selling_plan_group.selling_plans %}
+{% endif %}
+{% assign subscription_label = widget.subscriptionLabel | default: 'Subscribe & save' %}
+{% assign one_time_label = widget.oneTimeLabel | default: 'One-time purchase' %}
+{% assign frequency_label = widget.frequencyLabel | default: 'Delivery frequency' %}
+{% assign default_purchase_option = widget.defaultPurchaseOption | default: 'subscription' %}
+{% assign accent_color = widget.accentColor | default: '#234c36' %}
+{% assign one_time_price = selected_variant.price | money %}
+{% if settings.currency_code_enabled %}
+  {% assign one_time_price = selected_variant.price | money_with_currency %}
+{% endif %}
+{% if product and widget_plans.size > 0 and widget.enabled != false %}
+  <subscription-purchase-options
+    class="subscription-widget"
+    style="--subscription-accent: {{ accent_color }};"
+    data-default-option="{{ default_purchase_option }}"
+    {{ block.shopify_attributes }}
+  >
+    <fieldset class="subscription-widget__options">
+      <legend class="visually-hidden">{{ subscription_label | escape }}</legend>
+      <label class="subscription-widget__choice">
+        <input
+          type="radio"
+          name="purchase-option-{{ block.id }}"
+          value="subscription"
+          data-purchase-type
+          {% unless default_purchase_option == 'one-time' %}checked{% endunless %}
+        >
+        <span class="subscription-widget__radio" aria-hidden="true"></span>
+        <span class="subscription-widget__copy">
+          <span class="subscription-widget__title">{{ subscription_label | escape }}</span>
+          {% if widget.badgeText != blank %}
+            <span class="subscription-widget__badge">{{ widget.badgeText | escape }}</span>
+          {% endif %}
+        </span>
+      </label>
+
+      <div
+        class="subscription-widget__details"
+        data-subscription-details
+        {% if default_purchase_option == 'one-time' %}hidden{% endif %}
+      >
+        <span class="subscription-widget__frequency-label">
+          {{ frequency_label | escape }}
+        </span>
+        <div
+          class="subscription-widget__frequency-pills"
+          role="group"
+          aria-label="{{ frequency_label | escape }}"
+        >
+          {% assign default_plan_id = '' %}
+          {% for plan in widget_plans %}
+            {% assign plan_label = plan.label | default: plan.name %}
+            {% assign plan_id = plan.id | append: '' | split: '/' | last %}
+            {% if forloop.first %}
+              {% assign default_plan_id = plan_id %}
+            {% endif %}
+            {% assign plan_allocation = '' %}
+            {% for allocation in selected_variant.selling_plan_allocations %}
+              {% assign allocation_plan_id = allocation.selling_plan.id | append: '' %}
+              {% if allocation_plan_id == plan_id %}
+                {% assign plan_allocation = allocation %}
+              {% endif %}
+            {% endfor %}
+            {% assign plan_price = '' %}
+            {% if plan_allocation %}
+              {% assign plan_price = plan_allocation.price | money %}
+              {% if settings.currency_code_enabled %}
+                {% assign plan_price = plan_allocation.price | money_with_currency %}
+              {% endif %}
+            {% endif %}
+            {% assign plan_discount = plan.discount %}
+            {% if plan_discount == blank and plan.price_adjustments.first.value_type == 'percentage' %}
+              {% assign plan_discount = plan.price_adjustments.first.value %}
+            {% endif %}
+            {% if plan_price == blank and plan_discount != blank and plan_discount > 0 %}
+              {% assign discount_multiplier = 100 | minus: plan_discount %}
+              {% assign discounted_price = selected_variant.price | times: discount_multiplier | divided_by: 100.0 | round %}
+              {% assign plan_price = discounted_price | money %}
+              {% if settings.currency_code_enabled %}
+                {% assign plan_price = discounted_price | money_with_currency %}
+              {% endif %}
+            {% endif %}
+            <button
+              class="subscription-widget__pill"
+              type="button"
+              data-plan-choice
+              data-plan-id="{{ plan_id | escape }}"
+              data-price="{{ plan_price | escape }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span class="subscription-widget__pill-label">{{ plan_label | escape }}</span>
+              <span class="subscription-widget__pill-meta">
+                {% if plan_discount != blank and plan_discount > 0 %}
+                  <span class="subscription-widget__pill-discount">Save {{ plan_discount }}%</span>
+                {% endif %}
+                {% if plan_price != blank %}
+                  <span class="subscription-widget__pill-price">{{ plan_price | escape }}</span>
+                {% endif %}
+              </span>
+            </button>
+          {% endfor %}
+        </div>
+        <input type="hidden" data-plan-selector value="{{ default_plan_id | escape }}">
+      </div>
+      <label class="subscription-widget__choice subscription-widget__choice--one-time">
+        <input
+          type="radio"
+          name="purchase-option-{{ block.id }}"
+          value="one-time"
+          data-purchase-type
+          {% if default_purchase_option == 'one-time' %}checked{% endif %}
+        >
+        <span class="subscription-widget__radio" aria-hidden="true"></span>
+        <span class="subscription-widget__title">{{ one_time_label | escape }}</span>
+      </label>
+    </fieldset>
+    <p
+      class="subscription-widget__price"
+      data-purchase-price
+      data-subscription-label="Price per delivery"
+      data-one-time-label="One-time price"
+      data-one-time-price="{{ one_time_price | escape }}"
+    >
+      <span data-price-label>Price per delivery</span>
+      <strong data-price-value></strong>
+    </p>
+    <p class="subscription-widget__status" data-widget-status aria-live="polite"></p>
+  </subscription-purchase-options>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Subscription options",
+  "target": "content",
+  "templates": ["product"],
+  "javascript": "subscription-widget.js",
+  "stylesheet": "subscription-widget.css",
+  "settings": []
+}
+{% endschema %}
